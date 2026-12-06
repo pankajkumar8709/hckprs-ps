@@ -105,6 +105,9 @@ def root() -> dict:
 def _prewarm_embeddings() -> None:
     """Warm the local embedding model off the request path so the FIRST RAG
     query isn't slow (model lazy-loads several seconds on first use)."""
+    # Opt-in: loading torch/MiniLM needs >512MB and OOM-kills free-tier hosts.
+    if not _settings.PREWARM_EMBEDDINGS:
+        return
     import threading
     from app.services import embeddings
 

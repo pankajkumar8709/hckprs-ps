@@ -29,9 +29,8 @@ groq==1.7.0
 pytesseract==0.3.13
 pdf2image==1.17.0
 Pillow==11.0.0
-# Phase 2 F2.4 — local embeddings for pgvector RAG (Groq has no embeddings API).
-# Pulls in torch/transformers (heavy). Model: all-MiniLM-L6-v2 (384-dim).
-sentence-transformers
+# Phase 2 F2.4 - local embeddings are OPTIONAL: torch is too big for Render's free 512MB tier.
+# Without them RAG falls back to whole-text grounding. Locally: pip install -r requirements-embeddings.txt
 # Phase 3 — testing (F3.2 isolation suite)
 pytest==8.3.3
 # Phase 3 F3.4 — rate limiting & API abuse protection.

@@ -1,0 +1,42 @@
+# LifeOS — run backend + frontend together.
+# DB is external (Supabase); no db service here. Fill .env.docker first.
+#   docker compose --env-file .env.docker up --build
+
+services:
+  backend:
+    build:
+      context: ./backend
+    ports:
+      - "8000:8000"
+    environment:
+      DATABASE_URL: ${DATABASE_URL}
+      JWT_SECRET: ${JWT_SECRET}
+      DOC_ENCRYPTION_KEY: ${DOC_ENCRYPTION_KEY}
+      LLM_API_KEY: ${LLM_API_KEY}
+      LLM_PROVIDER: groq
+      LLM_MODEL: openai/gpt-oss-120b
+      CORS_ORIGINS: http://localhost:3000
+      DEBUG: "false"
+      RATE_LIMIT_PER_MIN: "60"
+      ASYNC_INGEST: "false"
+    volumes:
+      # Persist encrypted document blobs + the HF model cache across restarts.
+      - lifeos_storage:/app/storage
+      - lifeos_hf_cache:/app/.hf_cache
+    restart: unless-stopped
+
+  frontend:
+    build:
+      context: ./web
+      args:
+        # Baked at build time — the browser calls the backend at this URL.
+        NEXT_PUBLIC_API_BASE: http://localhost:8000
+    ports:
+      - "3000:3000"
+    depends_on:
+      - backend
+    restart: unless-stopped
+
+volumes:
+  lifeos_storage:
+  lifeos_hf_cache:

@@ -1,0 +1,13 @@
+.venv/
+__pycache__/
+*.pyc
+.env
+.env.*
+!.env.example
+storage/
+.pytest_cache/
+tests/
+scripts/
+*.md
+.git/
+.hf_cache/
