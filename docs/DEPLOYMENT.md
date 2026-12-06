@@ -45,8 +45,9 @@ cd "D:\Code Base\2026\HackSprint\AI-comp\backend"
 ```
 
 This applies all migrations incl. `0003_jobs` (async queue tables) and pgvector.
-Use the Supabase **Session pooler** connection string as `DATABASE_URL` for a
-serverless/edge host; the direct connection is fine for Render.
+**Render cannot reach Supabase's direct connection** (`db.<ref>.supabase.co` is IPv6-only).
+Use the **Session pooler** string as `DATABASE_URL` (host `aws-0-<region>.pooler.supabase.com`,
+port 5432, user `postgres.<ref>`).
 
 ---
 
@@ -62,7 +63,7 @@ serverless/edge host; the direct connection is fine for Render.
    ```
 5. **Start Command:**
    ```
-   uvicorn app.main:app --host 0.0.0.0 --port $PORT
+   alembic upgrade head && uvicorn app.main:app --host 0.0.0.0 --port $PORT
    ```
    (Render injects `$PORT`. Do NOT hardcode 8000.)
 
@@ -179,3 +180,11 @@ signature+structure based not a full sandbox, rate-limit/metrics per-process.
 **Frontend (Vercel):** `NEXT_PUBLIC_API_BASE`.
 
 Templates: `backend/.env.example` and `web/.env.example`.
+
+---
+
+## 8. Free-tier notes (no Docker)
+- Local embeddings (torch) are not in requirements.txt; they OOM the 512MB free instance. RAG falls back to whole-text grounding. For local pgvector RAG: pip install -r requirements-embeddings.txt and set PREWARM_EMBEDDINGS=true.
+- Free services sleep after 15 min idle (first request ~50s). Ping /health every 5 min with a free monitor such as UptimeRobot.
+- Render free disk is ephemeral: files in backend/storage are lost on restart or redeploy.
+

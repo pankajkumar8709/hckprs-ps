@@ -8,6 +8,7 @@ venv/
 # Secrets — never commit (F3.12)
 .env
 backend/.env
+.env.docker
 .kiro
 
 

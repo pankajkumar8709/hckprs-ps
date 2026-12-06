@@ -31,6 +31,8 @@ class Settings(BaseSettings):
     # F3.9 — when true, uploads enqueue a job for the worker instead of running
     # the pipeline inline. Default false keeps the synchronous MVP behavior.
     ASYNC_INGEST: bool = False
+    # Load the local embedding model at startup. Off by default (needs >512MB RAM).
+    PREWARM_EMBEDDINGS: bool = False
     # F3.12 — allowed CORS origins, comma-separated. Default is the local dev
     # frontend; set to your deployed frontend origin(s) in prod, e.g.
     #   CORS_ORIGINS=https://app.example.com,https://www.example.com

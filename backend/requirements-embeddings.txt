@@ -1,0 +1,5 @@
+# Optional local embeddings (F2.4). Install on top of requirements.txt for local/pgvector RAG.
+# CPU-only torch keeps the install small.
+--extra-index-url https://download.pytorch.org/whl/cpu
+sentence-transformers
+
